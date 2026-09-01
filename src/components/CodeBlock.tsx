@@ -26,16 +26,15 @@ export default function CodeBlock({
   }
 
   return (
-    <figure className="my-5 code-surface overflow-hidden shadow-[var(--shadow-card)]">
+    <figure className="my-4 code-surface overflow-hidden shadow-[var(--shadow-sheet)]">
       <figcaption className="flex items-center justify-between border-b border-rule px-3.5 py-1.5">
-        <span className="flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.14em] text-ink-faint">
-          <span aria-hidden className="inline-block h-[7px] w-[7px] bg-cinnabar" />
+        <span className="font-mono text-2xs uppercase tracking-[0.14em] text-ink-faint">
           {label ?? (lang === "bash" ? "shell" : lang)}
         </span>
         <button
           type="button"
           onClick={copy}
-          className="rounded-[3px] border border-rule px-2 py-0.5 font-mono text-2xs text-ink-muted transition-colors duration-200 hover:border-cinnabar hover:text-cinnabar active:translate-y-[1px]"
+          className="border border-rule px-2 py-0.5 font-mono text-2xs text-ink-muted transition-colors duration-200 hover:border-redpen hover:text-redpen active:translate-y-[1px]"
         >
           {copied ? "已复制" : "复制"}
         </button>

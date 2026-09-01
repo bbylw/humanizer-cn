@@ -3,13 +3,15 @@ import CodeBlock from "../components/CodeBlock";
 
 export function P({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-4 text-[0.97rem] leading-[1.95] text-ink">{children}</p>
+    <p className="mt-4 max-w-[65ch] font-serif text-[1rem] leading-[1.95] text-ink">
+      {children}
+    </p>
   );
 }
 
 export function Lead({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-4 font-serif text-[1.05rem] leading-[2] text-ink-muted">
+    <p className="mt-4 max-w-[60ch] font-serif text-[1.06rem] leading-[1.95] text-ink-muted">
       {children}
     </p>
   );
@@ -17,9 +19,9 @@ export function Lead({ children }: { children: ReactNode }) {
 
 export function Sub({ children }: { children: ReactNode }) {
   return (
-    <h4 className="mt-9 font-display text-[1.12rem] font-bold text-ink-strong">
+    <h3 className="mt-10 font-display text-[1.15rem] font-bold text-ink-strong">
       {children}
-    </h4>
+    </h3>
   );
 }
 
@@ -31,8 +33,8 @@ export function Note({
   children: ReactNode;
 }) {
   return (
-    <aside className="my-5 border-l-2 border-cinnabar bg-cinnabar-wash/60 px-4 py-3 text-[0.92rem] leading-[1.9] text-ink">
-      <span className="mr-2 inline-block -translate-y-[1px] select-none bg-cinnabar px-1.5 py-[1px] font-serif text-2xs font-bold text-raised">
+    <aside className="my-5 max-w-[65ch] border-l-[3px] border-redpen bg-redpen-wash/60 px-4 py-3 font-serif text-[0.94rem] leading-[1.9] text-ink">
+      <span className="mr-2 inline-block -translate-y-[1px] select-none bg-redpen px-1.5 py-[1px] font-sans text-2xs font-bold text-surface">
         {label}
       </span>
       {children}
@@ -54,16 +56,13 @@ export function Code({
 
 export function Ul({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="my-4 space-y-1.5">
+    <ul className="my-4 max-w-[65ch] space-y-2">
       {items.map((item, i) => (
         <li
           key={i}
-          className="flex gap-2.5 text-[0.95rem] leading-[1.9] text-ink"
+          className="flex gap-3 font-serif text-[0.98rem] leading-[1.9] text-ink"
         >
-          <span
-            aria-hidden
-            className="mt-[0.85em] inline-block h-[5px] w-[5px] shrink-0 bg-cinnabar"
-          />
+          <span aria-hidden className="mt-[1em] block h-px w-4 shrink-0 bg-redpen" />
           <span>{item}</span>
         </li>
       ))}
