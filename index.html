@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/humanizer-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Humanizer：把充满 AI 腔调的文字改写得更像真人写的，同时不改变原意。基于维基百科「AI 写作迹象」的 35 种模式，任何支持 skills 的 Agent 都能用。"
+    />
+    <title>Humanizer · 去掉 AI 腔，留住原意</title>
+    <script>
+      // 主题前置：在首帧前定调，避免闪白/闪黑
+      (function () {
+        try {
+          var stored = localStorage.getItem("humanizer-cn-theme");
+          var dark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
