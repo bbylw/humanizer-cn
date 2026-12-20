@@ -22,6 +22,8 @@ export default function useTheme() {
     } catch {
       /* 隐私模式下静默 */
     }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#12110f" : "#f3efe5");
   }, [theme]);
 
   return {

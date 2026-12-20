@@ -1,27 +1,38 @@
 import Masthead from "./components/Masthead";
 import Hero from "./components/Hero";
-import Footer from "./components/Footer";
-import { HowItWorks, Usage, Install } from "./components/Guide";
+import Ticker from "./components/Ticker";
+import WhatChanges from "./components/WhatChanges";
 import Patterns from "./components/Patterns";
+import Voice from "./components/Voice";
+import Method from "./components/Method";
 import Example from "./components/Example";
-import Sources from "./components/Sources";
+import Usage from "./components/Usage";
+import Evidence from "./components/Evidence";
+import Install from "./components/Install";
+import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div id="top" className="relative">
+    <div id="top" className="site-shell">
+      <a className="skip-link" href="#main">
+        跳到主要内容
+      </a>
       <div className="paper-grain" aria-hidden />
 
       <div className="relative z-10">
         <Masthead />
-        <Hero />
 
-        <main className="pb-4">
-          <HowItWorks />
-          <Usage />
+        <main id="main">
+          <Hero />
+          <Ticker />
+          <WhatChanges />
           <Patterns />
+          <Voice />
+          <Method />
           <Example />
+          <Usage />
+          <Evidence />
           <Install />
-          <Sources />
         </main>
 
         <Footer />

@@ -1,217 +1,275 @@
 # Humanizer
 
-[![skills.sh 安装量](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer)
+[![GitHub stars](https://img.shields.io/github/stars/blader/humanizer?style=flat)](https://github.com/blader/humanizer/stargazers) [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer)
 
-Humanizer 会把充满 AI 腔调的文字改写得更像真人写的，同时不改变原意。因为它本身就是 Markdown，所以能在任何支持 skills 的 Agent 中使用。
+一个 Agent skill：把充满 AI 腔调的英文散文改写成像你自己写的一样。
 
-## 工作原理
+```bash
+npx skills add blader/humanizer
+```
 
-Humanizer 使用了维基百科“[AI 写作迹象](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)”（由 WikiProject AI Cleanup 维护）中的 35 种模式。它会先进行一次不限结构的初稿改写，然后再对照这些模式与原文主张进行核查，最后重写仍然不够自然的部分。
+[Claude Code](#claude-code) · [Codex](#codex) · [Cursor](#cursor) · [Claude.ai 与 Claude Desktop](#claudeai-与-claude-desktop) · [更多安装方式](#安装)
 
-> “LLM 用统计算法来预测下一个该出现的内容。其结果往往倾向于适用于最广泛情形的、统计上最可能的结果。”
+如果你不用终端，打开 [SKILL.md](SKILL.md)，把提示词复制进对话，再把草稿贴在下面即可。
 
-它不会编造内容。人名、数字、日期、引文、引用或其他事实细节，都必须来自原文或作者本人。对于个人化写作，Humanizer 会保留作者原有的风格；技术与参考资料则保持中立、平实。如果你提供了一段写作样本，Humanizer 会优先遵循该样本，而非默认的风格规则。
+## 试一试
 
-当你粘贴文字时，Humanizer 会先展示改写过程，再给出最终版本。你可以看到初稿，以及对任何仍显生硬之处的简短点评。让它处理某个文件时，它只改散文部分，代码、数据、frontmatter 与链接目标一律不动。
+安装 skill 后，把一段草稿贴给你的 Agent：
+
+```text
+Humanize this:
+
+We're excited to announce Undo Send. It's not just a 10-second delay — it's
+a smarter way to catch typos or missing attachments. Send with confidence.
+```
+
+## 会改什么
+
+Humanizer 删掉填充词，并把语气调成写给眼前这个读者看的样子。
+
+| 原稿 | 改写 |
+|---|---|
+| An erroneous duplicate charge was refunded today. Processing may take three business days. | Sorry we charged you twice. We refunded the extra charge today, though it may take three business days to show up. |
+| I truly appreciate your invaluable assistance in covering my Saturday on-call shift. Your flexibility made a huge difference. | Thanks for covering my Saturday on-call shift. That helped a lot. |
+| Offline access is a game changer, empowering you to stay productive wherever life takes you. Your changes sync automatically on reconnection. | You can now edit documents offline, and your changes sync when you reconnect. |
+| Absolute cell references remain invariant when formulas are copied. | When you copy a formula, an absolute reference like `$A$1` still points to cell A1. |
+| Great question! I'd be happy to help. The Q3 metrics are finalized and ready for review. Let me know if you'd like me to dive deeper! | The Q3 metrics are finalized and ready for review. |
+
+如果草稿本来就成立，Humanizer 会原样保留：
+
+> I liked the prototype, though the onboarding still feels a little clunky.
+
+Humanizer 会检查 [26 种写作模式](#26-种模式)，它们来自维基百科的[「AI 写作迹象」](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)以及真实草稿的编辑经验。
+
+## 匹配你的口吻
+
+假设你需要发短信通知婚礼宾客：暴雨把仪式挪进了室内，而你的草稿读起来像场馆公告：
+
+> We regret to inform you that the outdoor wedding ceremony will take place indoors due to heavy rain. The original start time of 4 pm remains unchanged.
+
+给一段写作样本，Humanizer 就会把同一条消息调成你的写法：
+
+| 写作样本 | 发给宾客的短信 |
+|---|---|
+| We're meeting at 3 instead of 2. Same conference room, bring your laptop. | Heavy rain today, so we're moving the ceremony indoors. Still starts at 4 pm. |
+| running about 10 min behind, grab a table without me if you get there first | heavy rain forced us indoors for the ceremony, still starting at 4 pm |
+| So glad you made it in safely! Text me when you're settled and we'll grab dinner. | With all this rain, we're moving the ceremony indoors. Still starting at 4 pm, and we're so glad you're here! |
+
+把你自己写的两三段同类型文字贴在下面：
+
+```text
+Humanize this in my voice.
+
+Writing sample:
+[paste something you wrote]
+
+Draft:
+[paste the text to edit]
+```
+
+样本只用来学习风格，事实仍然取自你的草稿。
 
 ## 用法
 
-直接调用该 skill：
+| 你想要什么 | 怎么跟它说 |
+|---|---|
+| 只要改写结果 | `Humanize this:` 后接文本 |
+| 改写结果加简短说明 | `Humanize this and show the edits.` |
+| 只要反馈，不要改写 | `Review this for AI writing patterns. Don't rewrite it.` |
+| 改某个文件 | `Humanize the prose in docs/launch-post.md.` |
 
-```
-/humanizer
+在支持 skill 快捷命令的客户端里，也可以直接输入 `/humanizer`。处理文件时，Humanizer 会先读完整个文件，只改散文；代码、数据、元数据与链接目标保持原样，并报告覆盖了哪些部分。
 
-[在此粘贴你的文本]
-```
-
-或者用自然语言提问：
-
-```
-请把这段文字人性化：[你的文本]
-```
-
-要改写某个文件，把它的路径告诉 Humanizer：
-
-```
-Humanize the prose in [docs/launch-post.md](https://github.com/blader/humanizer/tree/main/docs/launch-post.md)
-```
-
-### 匹配你的口吻
-
-如果你想让改写更贴近你自己，可以附上一段样本：
-
-```
-/humanizer
-
-以下是我用于口吻匹配的写作样本：
-[粘贴你自己的 2-3 段文字]
-
-现在请人性化这段文字：
-[粘贴需要改写的 AI 文本]
-```
-
-Humanizer 会模仿样本中的节奏、用词、标点以及刻意的个人特色。
-
-## 35 种模式
-
-### 内容模式
-
-| # | 模式 | 改写前 | 改写后 |
-|---|------|--------|--------|
-| 1 | **夸大重要性与历史地位** | "标志着……演进历程中的一个关键里程碑……" | "于 1989 年作为更广泛权力下放的一部分而成立" |
-| 2 | **用点名来彰显重要性** | "被《纽约时报》《BBC》《金融时报》《印度教徒报》引用" | 只保留有用且有出处的内容 |
-| 3 | **流于表面的 -ing 式分析** | "象征着……反映出……展示着……" | 只保留有原文支撑的内容 |
-| 4 | **推销口吻** | "坐落于令人叹为观止的地区" | "是贡德尔地区的一个城镇" |
-| 5 | **来源含糊** | "专家认为它起着至关重要的作用" | 点明真实来源，或删掉这个说法 |
-| 6 | **套路化的挑战与展望** | "尽管面临挑战……依然蓬勃发展" | 保留事实，去掉推销腔 |
-
-### 语言与语法模式
-
-| # | 模式 | 改写前 | 改写后 |
-|---|------|--------|--------|
-| 7 | **滥用的 AI 词汇** | "实际上……此外……受……制约……悄然……见证……图景……展示" | "也……需要……依然常见" |
-| 8 | **回避 is 与 are** | "充当……具备……拥有" | "是……有" |
-| 9 | **“不是 X 而是 Y”与戛然而止的收尾** | "它不只是 X，更是 Y"，"……无需猜测" | 直接说出要点 |
-| 10 | **生硬的三点并列** | "创新、灵感与洞见" | 需要几项就写几项 |
-| 11 | **频繁换名与重复开头** | "主人公……主角……英雄"，或"她指出……她指出……她上报……" | 统一用一个名字，或合并重复的句子 |
-| 12 | **虚假的“从 X 到 Y”跨度** | "从宇宙大爆炸到暗物质" | 直接列出主题 |
-| 13 | **被动语态与主语缺失** | "无需配置文件" | 在有助于理解时点明动作主体 |
-
-### 风格模式
-
-| # | 模式 | 改写前 | 改写后 |
-|---|------|--------|--------|
-| 14 | **破折号（em/en dash）** | "机构——而非人民——然而这一切仍在继续——" | 删掉：用句号、逗号、冒号或括号替代 |
-| 15 | **过多加粗** | "**OKR**、**KPI**、**BMC**" | "OKR、KPI、BMC" |
-| 16 | **带加粗小标题的列表** | "**性能：**性能得到了提升" | 列表没有价值时改用散文 |
-| 17 | **标题使用首字母大写** | "Strategic Negotiations And Partnerships" | "strategic negotiations and partnerships" |
-| 18 | **表情符号** | "🚀 启动阶段：💡 关键洞见：" | 去掉表情符号 |
-| 19 | **弯引号** | `said “the project”` | `said "the project"` |
-| 26 | **过多连字符词对** | "跨职能、数据驱动、面向客户" | 只保留语法真正需要的连字符 |
-| 27 | **伪深刻的“真相”** | "究其核心，真正重要的是……" | 直接说出要点 |
-| 28 | **预告下一要点** | "让我们深入探讨"，或"有件事让我吃了亏" | 直接从内容切入 |
-| 29 | **标题下又重复标题内容** | "## 性能" + "速度很重要。" | 让标题自己说明 |
-| 30 | **写旧版本** | "添加此函数是为了取代……" | 描述它现在做什么 |
-| 31 | **刻意抖包袱与碎片化句子** | "它没有偏好。没有前情。没有怀旧。" | 用自然的句长与具体的断言 |
-| 32 | **套路化的金句** | "对称是信任的语言" | 说出具体的断言 |
-| 33 | **伪坦率的开口** | "说实话？这要看情况……" | 直接给出答案 |
-| 34 | **回应无人提出的反驳** | "这主要不在于提示词的长度……" | 去掉无据的辩解，保留真实断言 |
-| 35 | **否定虚假的备选方案** | "一个诱人的选择是……，但是" | 去掉虚假选项，保留真实选择 |
-
-### 聊天机器人模式
-
-| # | 模式 | 改写前 | 改写后 |
-|---|------|--------|--------|
-| 20 | **答案里残留的聊天机器人话术** | "希望对你有帮助！如果有……随时告诉我" | 删掉 |
-| 21 | **知识边界免责声明与猜测** | "尽管现有资料细节有限……" | 说明已知内容，或删掉这个说法 |
-| 22 | **过度讨好的语气** | "问得好！你说得太对了！" | 直接回答 |
-
-### 填充词与模棱两可
-
-| # | 模式 | 改写前 | 改写后 |
-|---|------|--------|--------|
-| 23 | **填充短语** | "为了"，"由于……的事实" | "为了"，"因为" |
-| 24 | **过多限定词** | "可能或许有可能" | "可能" |
-| 25 | **笼统的积极结尾** | "未来一片光明" | 以事实或有出处的计划收尾 |
-
-## 完整示例
-
-*月份、街区等细节须由作者提供。若缺失，Humanizer 应询问，而非自行编造。*
-
-**改写前（AI 腔）：**
-> 最近我在里斯本度过了难忘的五天，说真的——这座城市彻底俘获了我的心。从抵达的那一刻起，我就知道这里非同寻常。
->
-> 里斯本依偎在特茹河畔，是葡萄牙不屈精神的生动见证，深厚的历史与现代的活力在每一条街角交织。没错，那些著名的山坡很考验人——我的腿可是领教了！——但每一次攀登都会回馈你令人窒息的全景，一切都值得。
->
-> 不来坐一次标志性的 28 路有轨电车，旅程就不算完整，它蜿蜒穿过这座城市最古老的街区。美食呢？简直是神圣。贝伦蛋挞店地道的葡式蛋挞是举国珍爱的瑰宝，趁热吃上一个，是我永生难忘的瞬间。
->
-> 但里斯本真正特别之处不只是风景——更是那种感觉。偏离主广场走几步，你就会发现更安静、更真实的一面：洒满阳光的小巷、迷人的瓷砖外墙，还有过着日常生活的友善 locals，邀你慢下来品味每一刻。
->
-> 当然，必看的圣若热城堡能俯瞰下方屋顶的绝美景色。排队可能很久，但这段体验对任何历史爱好者或好奇的旅人都绝对值得。
->
-> 我还会再去吗？当然。里斯本不只是一个可游览的地方——更是一个让人一次又一次坠入爱河的地方。如果你正憧憬下一次出游，这里就是那个能许诺终身难忘回忆的目的地。✨
-
-**改写后：**
-> 去年十月我在里斯本待了五天，至今心情复杂。美，确实。但也比我听说的更费膝盖。
->
-> 山坡才是整件事的主角，却不知为何从不上宣传册。我的酒店在阿尔法玛，拍照极美，实际后果是：每次想喝咖啡都得爬一段像六层楼高的台阶。到第二天，我的小腿已经有意见了。我开始规划每条路线都绕着下坡走——这看城市的方式有点怪，但大概也最真实。
->
-> 人人都说要坐 28 路，我也坐了，在陌生人的背包间被挤了四十分钟，三个旅行团对着同一个街角拍个不停。下次我会步行这段路，或是赶在早饭前去。不过蛋挞确实配得上那份喧闹。我在格拉萨一家朴素的小店里吃了一个，还是热的，有那么三十秒，我懂了为什么有人会为了点心专程旅行。
->
-> 我没料到的是，离主广场稍远，城市会那么安静。从任何广场往坡上走两个街区，就变成了晾衣绳、剥落的瓷砖、敞开的窗户，以及把音量开到最大的看球老头。那才是我始终惦记的里斯本，不是城堡。
->
-> 城堡还行。景致很棒，队伍很长，而我在入口前挪动的时间，比进去了之后看任何东西都多。如果只有两天，我宁愿用它换一个迷路的下午。
->
-> 我会再去，但要挑春天，穿双好鞋。里斯本不会委屈自己来迁就你。我想我是喜欢的，哪怕我的腿并不这么认为。
-
-## 来源
-
-- [维基百科：AI 写作迹象](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 是这份模式清单的来源。
-- [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) 维护着该页面。
-
-## 版本历史
-
-<details>
-<summary>展开发布说明</summary>
-
-- **2.11.2** - 移除了插件符号链接与独立的 Claude Desktop 包。当前 Claude Code 直接加载根目录 [`SKILL.md`](https://github.com/blader/humanizer/tree/main/SKILL.md)，因此 GitHub 源码 ZIP 现可在 Claude Desktop 中使用。35 种模式不变。
-- **2.11.1** - 新增可直接用于 Claude Desktop 的发布包，内含一个常规的 [`humanizer/SKILL.md`](https://github.com/blader/humanizer/tree/main/humanizer/SKILL.md) 文件。GitHub 源码归档仍保留插件符号链接（修复 [#224](https://github.com/blader/humanizer/issues/224)）。35 种模式不变。
-- **2.11.0** - 用平实语言重写了全部仓库指南、描述、检查项与 skill 指令。保留全部 35 种模式及其行为。
-- **2.10.2** - 为 Claude Desktop 及旧版加载器新增标准 [`skills/humanizer/`](https://github.com/blader/humanizer/tree/main/skills/humanizer/) 插件路径。该路径指向根 skill，因此仍只有一个提示词（修复 [#202](https://github.com/blader/humanizer/issues/202)）。
-- **2.10.1** - 在 [§7](#语言与语法模式) 中新增 gate、gated、gating 的比喻用法。保留真实的技术用法，如功能开关（feature gating）与 CI 质量门禁。
-- **2.10.0** - 新增 #34、#35 两种模式，针对最终文本中残留的旧草稿思路。为真实的限制、反驳与备选方案加入保护（修复 [#198](https://github.com/blader/humanizer/issues/198)）。同时改进了 [§24](#填充词与模棱两可) 与最终重写步骤。共 35 种模式。
-- **2.9.2** - 在 #11 模式中新增重复的句子开头，并为刻意的重复加入保护（修复 [#206](https://github.com/blader/humanizer/issues/206)）。扩展了 [§28](#风格模式) 以涵盖随意的预告。共 33 种模式。
-- **2.9.1** - 改进了安装与包检查。移除了不受支持的元数据、工具授权，以及一段重复的长示例。共 33 种模式。
-- **2.9.0** - 新增禁止编造事实的规则，并更新所有示例以遵守（修复 [#187](https://github.com/blader/humanizer/issues/187)）。让信息比段落形态更重要，允许写作样本覆盖 [§14](#风格模式)，并新增三种输出模式。共 33 种模式。
-- **2.8.3** - 将版本号移至 `metadata.version`（见 [`SKILL.md`](https://github.com/blader/humanizer/tree/main/SKILL.md)）以兼容 Agent Skills。共 33 种模式。
-- **2.8.2** - 用保留原主题、视角与细节的第一人称里斯本故事替换了主示例。共 33 种模式。
-- **2.8.1** - 新增跨 Agent 安装、Claude 插件文件，以及对引用文本的保护。共 33 种模式。
-- **2.8.0** - 新增 #31–33 模式，并扩展 #20 以捕捉聊天机器人的主动提议。共 33 种模式。
-- **2.7.0** - 新增 #30 模式，强化破折号规则，并扩展 #21 以涵盖无据的猜测。共 30 种模式。
-- **2.6.0** - 合并了重复的流程文本，将个性化指导限定在恰当内容，移除模型猜测，并精简了主示例。共 29 种模式。
-- **2.5.1** - 新增被动语态与主语缺失。共 29 种模式。
-- **2.5.0** - 新增伪深刻断言、预告、重复标题与戛然而止的消极收尾。收紧破折号规则，并修正了 frontmatter。共 28 种模式。
-- **2.4.0** - 新增写作样本匹配。
-- **2.3.0** - 新增连字符词对。
-- **2.2.0** - 新增草稿检查与二次重写。
-- **2.1.1** - 修正了弯引号示例。
-- **2.1.0** - 为全部 24 种模式新增改写前后示例。
-- **2.0.0** - 基于维基百科来源重写了该 skill。
-- **1.0.0** - 首次发布。
-
-</details>
-
-## 许可证
-
-MIT
+Humanizer 可能补入你原稿里没有、但确定属实的具体事实，所以发布前请检查这些新细节。如果需要严格校订，明确要求它只使用你提供的事实。
 
 ## 安装
 
-用 Skills CLI 安装 Humanizer：
+### Skills CLI
 
 ```bash
+# 安装到当前项目
+npx skills add blader/humanizer
+
+# 安装到全局
 npx skills add blader/humanizer --global
 ```
 
-去掉 `--global` 则只在当前项目安装 Humanizer。加上 `--agent <名称>` 或 `--agent '*'` 可选择让哪些 Agent 接收它，然后重新加载它们的 skills。
+加上 `--agent <名称>` 或 `--agent '*'` 可以指定接收该 skill 的 Agent；装好后重新加载它们的 skills。
 
-Claude Code 2.1.142 及以上版本可改为安装插件：
+### Claude Code
 
 ```text
 /plugin marketplace add blader/humanizer
 /plugin install humanizer@humanizer
 ```
 
-插件命令为 `/humanizer:humanizer`。
+该插件需要 Claude Code 2.1.142 或更新版本。旧版本请改用 `npx skills add blader/humanizer --global --agent claude-code`。
 
-在 Claude Desktop 中，将此仓库下载为 ZIP 并作为 skill 上传。
+### Codex
 
-手动安装时，将 [`SKILL.md`](https://github.com/blader/humanizer/tree/main/SKILL.md) 复制到 Agent 的 skill 文件夹中。
+```bash
+npx skills add blader/humanizer --global --agent codex
+```
+
+也可以通过 Codex 插件市场安装，而不使用独立的 skill：
+
+```bash
+codex plugin marketplace add blader/humanizer
+codex plugin add humanizer@humanizer
+```
+
+### Cursor
+
+```bash
+npx skills add blader/humanizer --global --agent cursor
+```
+
+### GitHub CLI
+
+```bash
+gh skill preview blader/humanizer humanizer
+gh skill install blader/humanizer humanizer
+```
+
+GitHub CLI 默认使用最新版本。加上 `--scope user` 可跨项目安装。
+
+### pi
+
+```bash
+pi install git:github.com/blader/humanizer
+```
+
+加上 `-l` 只安装到当前项目。运行 `pi update --extensions` 更新。
+
+### Claude.ai 与 Claude Desktop
+
+[下载 ZIP](https://github.com/blader/humanizer/archive/refs/heads/main.zip)，或在项目页面打开 Code 菜单并选择 Download ZIP。然后在 Settings 中把它作为 skill 上传。
+
+### 其他 Agent
+
+```bash
+npx skills add blader/humanizer --global --agent '*'
+```
+
+这会把 Humanizer 安装到 Skills CLI 支持的所有 Agent，包括 Gemini CLI、GitHub Copilot 与 Windsurf。去掉 `--global` 则只安装到当前项目。你也可以直接把 [SKILL.md](SKILL.md) 复制到 Agent 的 skill 文件夹。
+
+## 工作原理
+
+同一个导出速度提升，放在不同地方应该有不同的写法：
+
+**发布说明**
+
+> Exporting a 2 GB file now takes 11 minutes, down from 14.
+
+**博客文章**
+
+> Getting a 2 GB export down from 14 minutes to 11 sounds small on paper, until you're the one staring at the progress bar before a client call.
+
+Humanizer 会先读完整篇草稿再动笔：保留带着作者声音的具体细节，改写那些笼统或生硬的段落。在给出改写之前，它会拿修订稿对照原文，确保引文、数字与结论都还在。完整规则与例外见 [SKILL.md](SKILL.md)。
+
+## 26 种模式
+
+这些模式按强度从高到低排列。一个词或标点很少能单独说明问题，较弱的模式只在附近出现其他迹象时才会触发。完整规则与例外见 [SKILL.md](SKILL.md)。
+
+### A. 先铺垫，不直说
+
+| # | 模式 | 原稿 | 改写 |
+|---|---|---|---|
+| 1 | **不是 X，而是 Y** | It's not just a faster build tool. It's a workflow upgrade that saves hours every week. | The new build tool runs faster and saves hours every week. |
+| 2 | **一句话收尾与戏剧化碎片** | We cut cold starts in half. No hacks. No workarounds. That's the real win. | We cut cold starts in half without adding workarounds. |
+| 3 | **听起来很深的格言** | Trust is the currency of remote work. At its core, it's about keeping commitments across time zones. | Remote teams depend on people keeping commitments across time zones. |
+| 4 | **开口前的铺垫** | Here's what you need to know. The migration has to finish before Friday. | The migration has to finish before Friday. |
+| 5 | **对着不存在的人辩论** | I'm not saying we should skip testing, but we need to ship the fix today. | We need to ship the fix today. |
+
+### B. 按规则制造节奏
+
+| # | 模式 | 原稿 | 改写 |
+|---|---|---|---|
+| 6 | **生硬的三项并列** | The workshop offers connection, collaboration, and peer feedback on drafts. | You read each other's drafts and give feedback. |
+| 7 | **重复的句首** | We checked the logs. We checked the config. We restarted the worker. | We checked the logs and config, then restarted the worker. |
+| 8 | **用破折号连接一切** | The rollout — delayed twice already — starts Monday — assuming QA signs off. | The rollout, already delayed twice, starts Monday if QA signs off. |
+| 9 | **限定词叠罗汉** | It could potentially cost more if we go over 50 seats. | Going over 50 seats could cost more. |
+| 10 | **到处都是连字符词组** | The process is well-documented. | The process is well documented. |
+| 11 | **被动语态与主语缺席** | Your application was rejected by the board. A new application may be submitted in May. | The board turned down your application. You can apply again in May. |
+
+### C. 夸大与借来的权威
+
+| # | 模式 | 原稿 | 改写 |
+|---|---|---|---|
+| 12 | **被用滥的 AI 词汇** | Let's delve into the intricate pricing landscape. Plans start at $9 per seat. | Plans start at $9 per seat. |
+| 13 | **夸大的意义** | Opening our Chicago office marks a pivotal moment for our Midwest customers. | We opened an office in Chicago for our Midwest customers. |
+| 14 | **含糊的关联** | He was associated with Acme Corp, which he co-founded in 2021. | He co-founded Acme Corp in 2021. |
+| 15 | **浅层的 -ing 短语** | Revenue grew 18% in Q3, underscoring strong execution and reflecting growing demand. | Revenue grew 18% in Q3. |
+| 16 | **销售腔** | Nestled in the heart of downtown, our boutique hotel offers breathtaking skyline views and an unmatched guest experience. | The hotel is downtown and has skyline views. |
+| 17 | **借来的权威** | Industry experts say long forms hurt conversion. In our test, 7 of 10 users dropped off at step three. | In our test, 7 of 10 users dropped off at step three of the form. |
+| 18 | **回避 is、are 与 has** | The CLI serves as the main interface and features built-in retries. | The CLI is the main interface and has built-in retries. |
+
+### D. 按规则做格式
+
+| # | 模式 | 原稿 | 改写 |
+|---|---|---|---|
+| 19 | **装饰性加粗** | Your **link** expires in **24 hours**, and the **host** can send a new one. | Your link expires in 24 hours, and the host can send a new one. |
+| 20 | **装饰性标题** | 🚀 Our Exciting Editor Launch Timeline | Editor launch schedule |
+| 21 | **弯引号** | Click “Save”, then "Close". | Click "Save", then "Close". |
+
+### E. 聊天与草稿的残留
+
+| # | 模式 | 原稿 | 改写 |
+|---|---|---|---|
+| 22 | **聊天机器人残留** | Great question! The shop opens Friday. I hope this helps. | The shop opens Friday. |
+| 23 | **知识边界免责声明与猜测** | Little is known about her early career, suggesting she prefers to keep a low profile. | Public sources don't cover her early career. |
+| 24 | **标题在首句重复** | **Uptime** · Uptime matters. We guarantee 99.9% uptime per 30-day month. | **Uptime** · We guarantee 99.9% uptime per 30-day month (about 43 minutes of downtime). |
+| 25 | **写文档本身，而不是主题** | The table below compares seasonal fares. July tickets cost twice as much as May tickets. | July tickets cost twice as much as May tickets. |
+
+### F. 写给错误的读者
+
+| # | 模式 | 原稿 | 改写 |
+|---|---|---|---|
+| 26 | **重复读者已经知道的事** | As you know, we need 99% of requests under 400 ms before launch. Across 41,228 requests, 99.4% finished under 400 ms, so we can ship today. | We can ship today: 99.4% of 41,228 requests finished under 400 ms. |
+
+## 完整示例
+
+<details>
+<summary>一封关于延迟发货的邮件</summary>
+
+**原稿**
+
+> We understand how important timely delivery is to you, and we sincerely apologize for any inconvenience this may have caused. Due to an unexpected delay at our warehouse, your order, originally scheduled to arrive on Friday, will now arrive on Monday.
+>
+> Your satisfaction is our top priority. If the updated delivery date no longer meets your needs, please don't hesitate to reach out to us by replying to this email by noon tomorrow to request a full refund.
+
+**改写**
+
+> Sorry your order is running late. It got held up at our warehouse and will arrive Monday instead of Friday.
+>
+> If Monday is too late, reply by noon tomorrow and we'll refund it in full.
+
+</details>
+
+## 证据与边界
+
+在一场[社区盲测](https://github.com/blader/humanizer/issues/229)中，AI 评委在 16 组对照里全部更偏好 Humanizer 的改写，而不是原稿；不过所有评委都来自同一个模型家族，而且 AI 检测器仍然标记了大多数改写结果。
+
+Humanizer 修改英文散文，面向人类读者。它不是用来绕过 AI 检测器的工具。
+
+## 来源
+
+- 维基百科的[「AI 写作迹象」](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)，由 [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) 维护。
+- [El Attar et al.](https://arxiv.org/abs/2606.04177) 研究了哪些写作信号会随模型与主题变化。
+- [Rallapalli et al.](https://aclanthology.org/2026.findings-emnlp.1375/) 比较了八种文体与十一个模型的写作风格差异。
+
+## 版本历史
+
+[更新日志](CHANGELOG.md)
+
+## 许可证
+
+[MIT](LICENSE)
 
 ---
 
 ## 关于本站
 
-本仓库是上述 README 的「红笔修订」风格单页站源码，线上地址：[humanizer.ndjp.net](https://humanizer.ndjp.net)。
+这是 Humanizer 的单页站源码，线上地址：[humanizer.ndjp.net](https://humanizer.ndjp.net)。
 
-开发：`bun install` 后 `bun run dev`；推送到 `main` 由 `.github/workflows/deploy.yml` 自动构建发布到 GitHub Pages。技术栈：Bun · Vite 8 · React 19 · TypeScript 7 · Tailwind 4 · motion · highlight.js。
+开发：`pnpm install` 后 `pnpm dev`；`pnpm build` 构建。推送到 `main` 后由 `.github/workflows/deploy.yml` 自动构建发布到 GitHub Pages。技术栈：pnpm · Vite 8 · React 19 · TypeScript 7 · Tailwind CSS 4 · motion · highlight.js。

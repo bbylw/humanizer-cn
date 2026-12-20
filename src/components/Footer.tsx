@@ -1,46 +1,70 @@
+import { SITE } from "../content/site";
+
+const READ_LINKS = [
+  { href: "#changes", label: "改写对照" },
+  { href: "#patterns", label: "26 种模式" },
+  { href: "#voice", label: "口吻与语域" },
+  { href: "#example", label: "完整示例" },
+];
+
+const PROJECT_LINKS = [
+  { href: "#install", label: "安装" },
+  { href: SITE.skillMd, label: "SKILL.md", external: true },
+  { href: SITE.github, label: "GitHub 源码", external: true },
+  { href: SITE.skillsSh, label: "skills.sh 页面", external: true },
+];
+
 export default function Footer() {
   return (
-    <footer className="mt-28 border-t border-rule bg-surface">
-      <div className="mx-auto grid max-w-[1200px] gap-x-12 gap-y-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr]">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <img src="/humanizer-logo.svg" alt="" className="h-6 w-6" />
-            <span className="font-display text-[1.2rem] font-extrabold text-ink-strong">
-              Humanizer
-            </span>
-          </div>
-          <p className="mt-4 max-w-[46ch] font-serif text-[0.9rem] leading-[1.9] text-ink-muted">
-            本站整理自 blader/humanizer 的 README，以 MIT 协议发布，仅作学习交流用途。
+    <footer id="site-footer" className="site-footer">
+      <div className="container footer-main">
+        <div className="footer-brand">
+          <a href="#top" className="brand brand--footer" aria-label="Humanizer 返回顶部">
+            <img src="/humanizer-logo.svg" alt="" className="brand-logo" />
+            <span className="brand-name">Humanizer</span>
+          </a>
+          <p className="footer-tagline">把 AI 腔，改回人话。</p>
+          <p className="footer-desc">
+            整理自 blader/humanizer 的 README，以 MIT 协议发布，仅作学习交流用途。
           </p>
         </div>
 
-        <nav aria-label="相关资源">
-          <p className="font-display text-[0.98rem] font-bold text-ink-strong">
-            相关资源
-          </p>
-          <ul className="mt-3 space-y-2 text-[0.9rem] text-ink-muted">
-            <li>
-              <a className="transition-colors hover:text-redpen" href="https://github.com/blader/humanizer" target="_blank" rel="noreferrer">
-                GitHub 仓库
-              </a>
-            </li>
-            <li>
-              <a className="transition-colors hover:text-redpen" href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" target="_blank" rel="noreferrer">
-                AI 写作迹象（维基百科）
-              </a>
-            </li>
-            <li>
-              <a className="transition-colors hover:text-redpen" href="https://skills.sh/blader/humanizer" target="_blank" rel="noreferrer">
-                skills.sh 页面
-              </a>
-            </li>
-            <li>
-              <a className="transition-colors hover:text-redpen" href="#top">
-                回到顶部
-              </a>
-            </li>
+        <nav className="footer-col" aria-label="阅读">
+          <h2>阅读</h2>
+          <ul>
+            {READ_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
           </ul>
         </nav>
+
+        <nav className="footer-col" aria-label="项目">
+          <h2>项目</h2>
+          <ul>
+            {PROJECT_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  {...(link.external
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <div className="container footer-bottom">
+        <p>MIT License · 版本 {SITE.version} · 面向英文散文</p>
+        <p className="footer-bottom-right">
+          <span>Humanizer</span>
+          <a href="#top">回到顶部</a>
+        </p>
       </div>
       <div className="rule-band" aria-hidden />
     </footer>

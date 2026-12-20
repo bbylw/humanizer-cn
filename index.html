@@ -2,13 +2,76 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/humanizer-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3efe5" />
+    <title>Humanizer · 把 AI 腔改回人话</title>
     <meta
       name="description"
-      content="Humanizer：把充满 AI 腔调的文字改写得更像真人写的，同时不改变原意。基于维基百科「AI 写作迹象」的 35 种模式，任何支持 skills 的 Agent 都能用。"
+      content="Humanizer 是一个 Agent Skill，按 26 种写作模式改写英文 AI 腔，留住事实、语气与作者本人的声音。任何支持 skills 的 Agent 都能用。"
     />
-    <title>Humanizer · 去掉 AI 腔，留住原意</title>
+    <meta name="author" content="blader" />
+    <link rel="canonical" href="https://humanizer.ndjp.net/" />
+    <link rel="icon" type="image/svg+xml" href="/humanizer-logo.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Humanizer" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="Humanizer · 把 AI 腔改回人话" />
+    <meta
+      property="og:description"
+      content="删掉英文里的 AI 套话，留住事实、语气和作者本人的声音。26 种写作模式，6 组清单，装进任何支持 skills 的 Agent。"
+    />
+    <meta property="og:url" content="https://humanizer.ndjp.net/" />
+    <meta property="og:image" content="https://humanizer.ndjp.net/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Humanizer：把 AI 腔，改回人话。26 种写作模式，红笔修订对照。"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Humanizer · 把 AI 腔改回人话" />
+    <meta
+      name="twitter:description"
+      content="删掉英文里的 AI 套话，留住事实、语气和作者本人的声音。26 种写作模式，装进任何支持 skills 的 Agent。"
+    />
+    <meta name="twitter:image" content="https://humanizer.ndjp.net/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Humanizer：把 AI 腔，改回人话。26 种写作模式，红笔修订对照。"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Humanizer",
+        "description": "An agent skill that rewrites AI-sounding English prose so it reads like the writer without changing what it says.",
+        "url": "https://humanizer.ndjp.net/",
+        "softwareVersion": "5.0.2",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (agent skill)",
+        "license": "https://opensource.org/license/mit",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "sameAs": [
+          "https://github.com/blader/humanizer",
+          "https://skills.sh/blader/humanizer"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "blader",
+          "url": "https://github.com/blader"
+        }
+      }
+    </script>
+
     <script>
       // 主题前置：在首帧前定调，避免闪白/闪黑
       (function () {
@@ -19,11 +82,21 @@
             (!stored &&
               window.matchMedia("(prefers-color-scheme: dark)").matches);
           if (dark) document.documentElement.classList.add("dark");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta)
+            meta.setAttribute("content", dark ? "#12110f" : "#f3efe5");
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
+    <noscript>
+      <div style="max-width: 42rem; margin: 4rem auto; padding: 0 1.5rem; font-family: sans-serif; line-height: 1.8;">
+        这个页面需要启用 JavaScript 才能交互。你也可以直接阅读
+        <a href="https://github.com/blader/humanizer/blob/main/SKILL.md">SKILL.md</a>，或前往
+        <a href="https://humanizer.ndjp.net/">Humanizer 首页</a>。
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,47 +1,54 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { highlight } from "../lib/highlight";
+import { useCopy } from "../lib/useCopy";
+import { CheckIcon, CopyIcon } from "./Icons";
 
 type CodeBlockProps = {
   code: string;
   lang?: "typescript" | "bash" | "text";
   label?: string;
+  compact?: boolean;
 };
 
 export default function CodeBlock({
   code,
   lang = "text",
   label,
+  compact = false,
 }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
-  const html = useMemo(() => highlight(code.trim(), lang), [code, lang]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(code.trim());
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* 剪贴板不可用时静默降级 */
-    }
-  }
+  const trimmed = code.trim();
+  const [copied, { copy }] = useCopy(trimmed);
+  const html = useMemo(() => highlight(trimmed, lang), [trimmed, lang]);
+  const readableLabel = label ?? (lang === "bash" ? "shell" : lang);
 
   return (
-    <figure className="my-4 code-surface overflow-hidden shadow-[var(--shadow-sheet)]">
-      <figcaption className="flex items-center justify-between border-b border-rule px-3.5 py-1.5">
-        <span className="font-mono text-2xs uppercase tracking-[0.14em] text-ink-faint">
-          {label ?? (lang === "bash" ? "shell" : lang)}
+    <figure
+      className={`code-surface overflow-hidden ${compact ? "code-surface--compact" : ""}`}
+    >
+      <figcaption className="flex items-center justify-between gap-3 border-b border-rule px-3.5 py-1.5">
+        <span className="truncate font-mono text-2xs uppercase tracking-[0.14em] text-ink-faint">
+          {readableLabel}
         </span>
         <button
           type="button"
-          onClick={copy}
-          className="border border-rule px-2 py-0.5 font-mono text-2xs text-ink-muted transition-colors duration-200 hover:border-redpen hover:text-redpen active:translate-y-[1px]"
+          onClick={() => void copy()}
+          aria-label={copied ? "已复制到剪贴板" : `复制 ${readableLabel}`}
+          className="copy-btn"
         >
-          {copied ? "已复制" : "复制"}
+          {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+          <span>{copied ? "已复制" : "复制"}</span>
         </button>
       </figcaption>
-      <pre className="hljs">
+      <pre
+        className="hljs"
+        tabIndex={0}
+        aria-label={`${readableLabel} 代码`}
+      >
         <code dangerouslySetInnerHTML={{ __html: html }} />
       </pre>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? "已复制到剪贴板" : ""}
+      </span>
     </figure>
   );
 }
