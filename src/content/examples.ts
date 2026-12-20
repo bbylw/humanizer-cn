@@ -111,7 +111,7 @@ export const REGISTER_EXAMPLES = [
   {
     id: "release",
     label: "发布说明",
-    reader: "给读更新记录的人",
+    reader: "给看发布说明的人",
     text: "Exporting a 2 GB file now takes 11 minutes, down from 14.",
     note: "只需要结果与数字。",
   },

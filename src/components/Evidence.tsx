@@ -1,17 +1,8 @@
-import { useState } from "react";
-import { RELEASES } from "../content/releases";
 import { SITE, SOURCE_ITEMS } from "../content/site";
-import { renderInline } from "../lib/inline";
 import { CheckIcon } from "./Icons";
 import { SectionHead } from "./Section";
 
-const VISIBLE_RELEASES = 7;
-
 export default function Evidence() {
-  const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? RELEASES : RELEASES.slice(0, VISIBLE_RELEASES);
-  const hiddenCount = RELEASES.length - VISIBLE_RELEASES;
-
   return (
     <section
       id="evidence"
@@ -92,63 +83,6 @@ export default function Evidence() {
           </div>
         </div>
 
-        <div className="versions">
-          <div className="versions-head">
-            <div>
-              <p className="card-kicker">Version history</p>
-              <h3>从 35 种模式，到 26 种。现在的最新版本是 5.0.2。</h3>
-            </div>
-            <a
-              href={`${SITE.github}/blob/main/CHANGELOG.md`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
-            >
-              查看完整 CHANGELOG
-            </a>
-          </div>
-
-          <ol id="release-list" className="release-list">
-            {visible.map((release, index) => (
-              <li key={release.v} className="release-row">
-                <div className="release-version">
-                  <span className="release-dot" aria-hidden />
-                  <span className="release-v">{release.v}</span>
-                  {index === 0 && <span className="release-latest">最新</span>}
-                </div>
-                <p className="release-note">
-                  {renderInline(release.note)}
-                  {release.fixes?.map((number) => (
-                    <a
-                      key={number}
-                      href={`${SITE.github}/issues/${number}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="release-fix"
-                      aria-label={`查看 issue #${number}`}
-                    >
-                      #{number}
-                    </a>
-                  ))}
-                </p>
-              </li>
-            ))}
-          </ol>
-
-          {hiddenCount > 0 && (
-            <button
-              type="button"
-              className="btn btn-outline versions-toggle"
-              aria-expanded={showAll}
-              aria-controls="release-list"
-              onClick={() => setShowAll((value) => !value)}
-            >
-              {showAll
-                ? "收起更早版本"
-                : `展开更早的 ${hiddenCount} 个版本`}
-            </button>
-          )}
-        </div>
       </div>
     </section>
   );
