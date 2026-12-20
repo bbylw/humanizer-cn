@@ -60,10 +60,12 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <p>MIT License · 版本 {SITE.version} · 面向英文散文</p>
+        <p className="footer-meta">
+          <span>MIT License · 版本 {SITE.version}</span>
+          <span className="footer-meta-tail">面向英文散文</span>
+        </p>
         <p className="footer-bottom-right">
-          <span>Humanizer</span>
-          <a href="#top">回到顶部</a>
+          <a href="#top" className="footer-top-link">回到顶部</a>
         </p>
       </div>
       <div className="rule-band" aria-hidden />
