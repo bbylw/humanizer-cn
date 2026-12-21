@@ -265,11 +265,3 @@ Humanizer 修改英文散文，面向人类读者。它不是用来绕过 AI 检
 ## 许可证
 
 [MIT](LICENSE)
-
----
-
-## 关于本站
-
-这是 Humanizer 的单页站源码，线上地址：[humanizer.ndjp.net](https://humanizer.ndjp.net)。
-
-开发：`pnpm install` 后 `pnpm dev`；`pnpm build` 构建。推送到 `main` 后由 `.github/workflows/deploy.yml` 自动构建发布到 GitHub Pages。技术栈：pnpm · Vite 8 · React 19 · TypeScript 7 · Tailwind CSS 4 · motion · highlight.js。
